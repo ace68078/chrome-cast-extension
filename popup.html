@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <link rel="stylesheet" href="popup.css" />
+    <title>QuickCast</title>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="logo">
+          <path d="M3 20a2 2 0 0 1 2 2H3zm0-4a6 6 0 0 1 6 6H7a4 4 0 0 0-4-4zm0-4a10 10 0 0 1 10 10h-2A8 8 0 0 0 3 14z" />
+          <path d="M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5v-2h4V6H5v1H3V5a1 1 0 0 1 1-1z" />
+        </svg>
+        <span>QuickCast</span>
+      </div>
+      <div class="head-actions">
+        <button id="settings-toggle" class="icon-btn" title="Settings">⚙</button>
+        <button id="scan" class="btn">Scan</button>
+      </div>
+    </header>
+
+    <div id="scanbar" class="scanbar" hidden><div id="scanfill"></div></div>
+    <div id="toast" class="toast" hidden></div>
+
+    <section id="settings" class="panel" hidden>
+      <label class="field">
+        <span>Subnets to scan</span>
+        <input id="subnets" type="text" spellcheck="false" placeholder="192.168.1, 10.0.0" />
+        <small>First three octets, comma separated.</small>
+      </label>
+      <label class="field">
+        <span>Add a device by IP</span>
+        <div class="row">
+          <input id="manual-ip" type="text" spellcheck="false" placeholder="192.168.1.42" />
+          <button id="add-device" class="btn">Add</button>
+        </div>
+      </label>
+    </section>
+
+    <section id="now" class="panel now" hidden>
+      <div class="now-head">
+        <div>
+          <div class="now-label">Casting to <b id="now-device"></b></div>
+          <div id="now-title" class="now-title"></div>
+        </div>
+        <button id="now-close" class="icon-btn" title="Dismiss">✕</button>
+      </div>
+      <div class="controls">
+        <button data-action="rewind" title="Rewind">⏪</button>
+        <button data-action="play" title="Play / pause">⏯</button>
+        <button data-action="forward" title="Fast forward">⏩</button>
+        <button data-action="volumeDown" title="Volume down">🔉</button>
+        <button data-action="volumeUp" title="Volume up">🔊</button>
+        <button data-action="home" title="Stop">⏹</button>
+      </div>
+      <div id="now-status" class="muted"></div>
+    </section>
+
+    <h2>Source</h2>
+    <section id="sources" class="list"></section>
+    <div class="row custom">
+      <input id="custom-url" type="text" spellcheck="false" placeholder="…or paste a media URL" />
+      <button id="use-custom" class="btn">Use</button>
+    </div>
+
+    <h2>Devices</h2>
+    <section id="devices" class="list"></section>
+
+    <footer>
+      <span id="hint" class="muted"></span>
+    </footer>
+
+    <script src="popup.js"></script>
+  </body>
+</html>
